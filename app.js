@@ -7,13 +7,13 @@ async function init(){
   DATA=await res.json();
   $('stats').innerHTML=[
     [DATA.total_pdf.toLocaleString(),'skills in PDF'],
-    [DATA.total_extracted.toLocaleString(),'entries extracted'],
-    [DATA.total_unique.toLocaleString(),'unique skills'],
+    [DATA.total_extracted.toLocaleString(),'skills listed on this site'],
+    [DATA.total_unique.toLocaleString(),'unique skill names'],
     [DATA.categories.length,'categories']
   ].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-  const chips=[{name:'All',pdf_count:DATA.total_pdf,unique_count:DATA.total_unique},...DATA.categories];
+  const chips=[{name:'All',pdf_count:DATA.total_pdf,listed_count:DATA.total_extracted,unique_count:DATA.total_unique},...DATA.categories];
   $('chips').innerHTML=chips.map(c=>
-    `<button class="chip${c.name==='All'?' active':''}" data-cat="${c.name.replace(/"/g,'&quot;')}">${c.name}<small>${c.unique_count.toLocaleString()} unique · ${c.pdf_count.toLocaleString()} listed</small></button>`
+    `<button class="chip${c.name==='All'?' active':''}" data-cat="${c.name.replace(/"/g,'&quot;')}">${c.name}<small>${c.listed_count.toLocaleString()} skills</small></button>`
   ).join('');
   document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
     document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
@@ -22,6 +22,7 @@ async function init(){
   $('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase(); shown=PAGE; render();});
   $('clearSearch').addEventListener('click',()=>{$('search').value=''; query=''; shown=PAGE; render(); $('search').focus();});
   $('loadMore').addEventListener('click',()=>{shown+=PAGE; render();});
+  $('showAll').addEventListener('click',()=>{shown=100000; render();});
   render();
 }
 
@@ -47,6 +48,7 @@ function render(){
     `<li data-name="${it.name.replace(/"/g,'&quot;')}" title="Click to copy"><span>${it.name}</span><span class="cat">${activeCat==='All'?it.cat:''}</span></li>`
   ).join('');
   $('loadMore').style.display=items.length>shown?'':'none';
+  $('showAll').style.display=items.length>shown?'':'none';
   document.querySelectorAll('#skills li').forEach(li=>li.addEventListener('click',()=>{
     navigator.clipboard && navigator.clipboard.writeText(li.dataset.name);
     li.classList.add('copied'); setTimeout(()=>li.classList.remove('copied'),900);
