@@ -28,7 +28,7 @@
 <main class="wrap">
   <section id="categories" aria-label="Categories">
     <h2>Categories</h2>
-    <p class="hint">Tap a category to filter. “Listed” is the count in the PDF (duplicates included); “Unique” is the deduplicated count shown on this site.</p>
+    <p class="hint">Tap a category to filter. Every entry from the PDF is listed, in PDF order — duplicates included, exactly as they appear in the PDF. Use “Show all skills” to load the full list at once.</p>
     <div class="chips" id="chips"></div>
   </section>
 
@@ -40,13 +40,14 @@
     <ul class="skills" id="skills"></ul>
     <div class="more-row">
       <button id="loadMore" class="btn" type="button">Show more</button>
+      <button id="showAll" class="btn primary" type="button">Show all skills</button>
     </div>
     <p class="empty" id="empty" hidden>No skills match that search. Try a shorter word, or clear the category filter.</p>
   </section>
 
   <section class="about">
     <h2>About this directory</h2>
-    <p>Source: <strong>Categorized Skills Directory</strong> (PDF, 101 pages, created 6 Dec 2026). The PDF states 17,433 skills across 15 categories. This site was built by extracting the text from that PDF: <strong>17,509 entries</strong> were recovered (100.4% of the stated total — the small excess comes from a few wrapped names splitting), deduplicated to <strong>14,086 unique skill names</strong>. A handful of names may still carry PDF wrapping artefacts; the original PDF is linked above as the authoritative source.</p>
+    <p>Source: <strong>Categorized Skills Directory</strong> (PDF, 101 pages, created 6 Dec 2026). The PDF states 17,433 skills across 15 categories. This site lists <strong>every entry extracted from that PDF — 17,509 entries</strong> in PDF order, duplicates included (the small excess over 17,433 comes from a few wrapped names splitting during extraction). Deduplicated, there are 14,086 unique skill names. A handful of names may still carry PDF wrapping artefacts; the original PDF is linked above as the authoritative source.</p>
     <p>Click any skill to copy its name. No account, no tracking, no sign-up.</p>
   </section>
 </main>
